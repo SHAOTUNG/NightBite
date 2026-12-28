@@ -2,13 +2,29 @@
 #include <stdlib.h>
 #include "game.h"
 
-const char foodNames[FOOD_TYPES][30] = {
-    "Bubble Tea",
-    "Fried Chicken",
-    "Sweet Potato Balls",
-    "Stinky Tofu",
-    "Oyster Omelet",
-    "Grilled Sausage"
+const char *getFoodName(int foodType){
+    if(foodType == 0){
+        return "Bubble Tea";
+    }
+    else if(foodType == 1){
+        return "Fried Chicken";
+    }
+    else if(foodType == 2){
+        return "Sweet Potato Balls";
+    }
+    else if(foodType == 3){
+        return "Stinky Tofu";
+    }
+    else if(foodType == 4){
+        return "Oyster Omelet";
+    }
+    else if(foodType == 5){
+        return "Grilled Sausage";
+    }
+    else{
+        return "Unknown Food";
+    }
+    
 };
 
 void initGame(Game *game, int width, int height, GameMode mode){
@@ -68,7 +84,7 @@ void drawMap(const Game *game){
     printf("Length:%d\n",game->snake.length);
     printf("Lives:%d\n",game->lives);
     printf("Speed:%d ms\n",game->speed);
-    printf("Food:%s\n",foodNames[game->foodType]);
+    printf("Food:%s\n",getFoodName(game->foodType));
     for(int y = -1;y <= game->height;y++){
         for(int x = -1;x <= game->width;x++){
             if(y == -1||y == game->height||x == -1||x == game->width){
@@ -211,7 +227,7 @@ void moveSnake(Game *game){
 
     //判斷是否吃到食物
     if(game->snake.body[0].x == game->food.x && game->snake.body[0].y == game->food.y){
-        printf("You ate %s!\n",foodNames[game->foodType]);
+        printf("You ate %s!\n",getFoodName(game->foodType));
         game->snake.body[game->snake.length] = tail;
         game->snake.length++;
         game->score++;
