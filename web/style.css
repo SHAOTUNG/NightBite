@@ -1,0 +1,404 @@
+
+/* NIGHT BITE - AI-assisted web design */
+
+:root {
+    --background: #101521;
+    --panel: #1b2231;
+    --gold: #ffce7c;
+    --orange: #e6a34e;
+    --red: #e45b42;
+    --border: #765139;
+    --white: #fff1d6;
+    --muted: #b5a69b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--white);
+    font-family: "Courier New", monospace;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #392438 0%,
+            transparent 55%
+        ),
+        var(--background);
+}
+
+/* 夜市燈籠 */
+
+.lanterns {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.lanterns span {
+    font-size: 38px;
+    filter: drop-shadow(0 0 12px #e45b42);
+}
+
+/* 遊戲標題 */
+
+header {
+    text-align: center;
+    padding: 12px 15px 25px;
+}
+
+h1 {
+    margin: 5px 0;
+    color: var(--gold);
+    font-size: clamp(38px, 8vw, 76px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow:
+        3px 3px 0 #a74c32,
+        6px 6px 0 #572d29,
+        0 0 25px #e6a34e55;
+}
+
+.subtitle {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 5px;
+}
+
+.tagline {
+    color: var(--muted);
+    letter-spacing: 3px;
+}
+
+/* 主要遊戲面板 */
+
+main {
+    width: min(94%, 900px);
+    margin: auto;
+}
+
+.panel {
+    padding: 25px;
+    background: var(--panel);
+    border: 3px solid var(--border);
+    box-shadow:
+        0 0 0 5px #111521,
+        0 8px 0 #080b11,
+        0 0 30px #e6a34e15;
+}
+
+h2 {
+    color: var(--gold);
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin: 15px 0 20px;
+}
+
+/* 遊戲按鈕 */
+
+button {
+    font: inherit;
+    font-weight: bold;
+    color: var(--gold);
+    background: #252d3d;
+    border: 2px solid var(--border);
+    padding: 13px 18px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+button:hover:not(:disabled) {
+    background: #493024;
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: var(--orange);
+    color: #241a15;
+    border-color: var(--gold);
+    box-shadow: 0 5px 0 #8c502e;
+}
+
+.primary:hover:not(:disabled) {
+    background: var(--gold);
+    color: #241a15;
+}
+
+#startBtn,
+#helpBtn,
+#backBtn {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* 四種遊戲模式 */
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.mode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 140px;
+}
+
+.mode span {
+    font-size: 35px;
+}
+
+.mode strong {
+    font-size: 17px;
+}
+
+.mode small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.mode.selected {
+    background: #493024;
+    border-color: var(--gold);
+    box-shadow: inset 0 0 15px #e6a34e22;
+}
+
+/* 地圖大小設定 */
+
+.map-settings {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.map-settings label {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    color: var(--muted);
+}
+
+input {
+    width: 110px;
+    padding: 12px;
+    background: var(--background);
+    border: 2px solid var(--border);
+    color: var(--gold);
+    font: inherit;
+    font-size: 20px;
+    text-align: center;
+}
+
+#status {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 遊戲資訊 */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.stats div {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    padding: 12px 5px;
+    background: var(--background);
+    border: 2px solid var(--border);
+}
+
+.stats small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stats strong {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.food-info {
+    text-align: center;
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+.booster {
+    padding: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+    background: #302a28;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 13px;
+}
+
+/* 貪食蛇遊戲區域 */
+
+.game-board {
+    position: relative;
+    width: 100%;
+    background: #111c27;
+    border: 4px solid var(--border);
+    box-shadow: 0 0 0 3px #0a0e16;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    touch-action: none;
+}
+
+/* 遊戲結束畫面 */
+
+#overlay {
+    position: absolute;
+    inset: 0;
+    background: #101521e8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    text-align: center;
+    overflow: auto;
+}
+
+#resultTitle {
+    color: var(--gold);
+    font-size: clamp(20px, 5vw, 40px);
+    margin: 0;
+}
+
+#resultText {
+    margin: 5px 0;
+}
+
+#overlay button {
+    min-width: 160px;
+}
+
+/* 方向控制 */
+
+.controls {
+    margin: 20px auto;
+    text-align: center;
+}
+
+.controls button {
+    width: 50px;
+    height: 45px;
+    padding: 5px;
+    margin: 3px;
+    font-size: 20px;
+    touch-action: manipulation;
+}
+
+.game-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* 遊戲說明 */
+
+#helpScreen p {
+    line-height: 1.8;
+    color: var(--white);
+    font-size: 15px;
+}
+
+/* 頁尾 */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 30px 10px;
+}
+
+/* 手機畫面 */
+
+@media (max-width: 600px) {
+
+    .panel {
+        padding: 15px;
+    }
+
+    .mode-grid {
+        gap: 8px;
+    }
+
+    .mode {
+        min-height: 120px;
+        padding: 10px 5px;
+    }
+
+    .mode strong {
+        font-size: 13px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats strong {
+        font-size: 18px;
+    }
+
+    .subtitle {
+        letter-spacing: 2px;
+    }
+
+    .lanterns span {
+        font-size: 28px;
+    }
+}

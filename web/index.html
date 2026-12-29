@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGHT BITE | Taiwan Night Market</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 夜市裝飾 -->
+    <div class="lanterns" aria-hidden="true">
+        <span>🏮</span>
+        <span>🏮</span>
+        <span>🏮</span>
+        <span>🏮</span>
+    </div>
+
+    <header>
+        <p class="subtitle">TAIWAN NIGHT MARKET</p>
+        <h1>NIGHT BITE</h1>
+        <p class="tagline">Eat. Grow. Explore.</p>
+    </header>
+
+    <main>
+
+        <!-- 主選單 -->
+        <section id="menu" class="panel">
+
+            <h2>SELECT GAME MODE</h2>
+
+            <div class="mode-grid">
+
+                <button class="mode" data-mode="1">
+                    <span>🐍</span>
+                    <strong>CLASSIC</strong>
+                    <small>經典模式</small>
+                    <small>No obstacles</small>
+                </button>
+
+                <button class="mode selected" data-mode="2">
+                    <span>🏮</span>
+                    <strong>MARKET TOUR</strong>
+                    <small>夜市巡遊</small>
+                    <small>3 obstacles</small>
+                </button>
+
+                <button class="mode" data-mode="3">
+                    <span>⚡</span>
+                    <strong>RUSH HOUR</strong>
+                    <small>夜市尖峰</small>
+                    <small>Faster speed</small>
+                </button>
+
+                <button class="mode" data-mode="4">
+                    <span>🌙</span>
+                    <strong>STROLL</strong>
+                    <small>悠閒模式</small>
+                    <small>3 lives</small>
+                </button>
+
+            </div>
+
+            <h2>MAP SETTINGS</h2>
+
+            <div class="map-settings">
+                <label>
+                    WIDTH
+                    <input id="width" type="number"
+                           min="5" max="40" value="20">
+                </label>
+
+                <label>
+                    HEIGHT
+                    <input id="height" type="number"
+                           min="5" max="30" value="15">
+                </label>
+            </div>
+
+            <p id="status" role="status">
+                Loading game...
+            </p>
+
+            <button id="startBtn" class="primary" disabled>
+                START GAME
+            </button>
+
+            <button id="helpBtn">
+                HOW TO PLAY
+            </button>
+
+        </section>
+
+        <!-- 遊戲畫面 -->
+        <section id="gameScreen" class="panel" hidden>
+
+            <h2 id="modeName">MARKET TOUR</h2>
+
+            <div class="stats">
+
+                <div>
+                    <small>SCORE</small>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div>
+                    <small>LENGTH</small>
+                    <strong id="length">3</strong>
+                </div>
+
+                <div>
+                    <small>LIVES</small>
+                    <strong id="lives">1</strong>
+                </div>
+
+                <div>
+                    <small>SPEED</small>
+                    <strong id="speed">300 ms</strong>
+                </div>
+
+            </div>
+
+            <div class="food-info">
+                <span>NEXT FOOD:</span>
+                <strong id="foodName">Bubble Tea</strong>
+            </div>
+
+            <div id="booster" class="booster" role="status">
+                Eat 3 foods to get a booster!
+            </div>
+
+            <!-- 貪食蛇遊戲區域 -->
+            <div class="game-board">
+                <canvas id="board"></canvas>
+
+                <div id="overlay" hidden>
+                    <h2 id="resultTitle">GAME OVER</h2>
+                    <p id="resultText"></p>
+
+                    <button id="replayBtn" class="primary">
+                        PLAY AGAIN
+                    </button>
+
+                    <button id="resultMenuBtn">
+                        MAIN MENU
+                    </button>
+                </div>
+            </div>
+
+            <!-- 方向控制按鈕 -->
+            <div class="controls">
+                <button data-key="w" aria-label="Up">▲</button>
+
+                <div>
+                    <button data-key="a" aria-label="Left">◀</button>
+                    <button data-key="s" aria-label="Down">▼</button>
+                    <button data-key="d" aria-label="Right">▶</button>
+                </div>
+            </div>
+
+            <div class="game-actions">
+                <button id="pauseBtn">PAUSE</button>
+                <button id="menuBtn">MAIN MENU</button>
+            </div>
+
+            <p class="hint">
+                WASD / Arrow Keys · SPACE to Pause
+            </p>
+
+        </section>
+
+        <!-- 遊戲說明 -->
+        <section id="helpScreen" class="panel" hidden>
+
+            <h2>HOW TO PLAY</h2>
+
+            <p>🐍 Use WASD or arrow keys to move.</p>
+            <p>🍗 Eat food to grow your snake.</p>
+            <p>🚧 Avoid walls, obstacles and your own body.</p>
+            <p>🎁 Get a random booster every 3 foods.</p>
+            <p>🏆 Fill all available cells to win!</p>
+
+            <h2>BOOSTERS</h2>
+
+            <p>⚡ SPEED — Move faster for 10 steps.</p>
+            <p>✂️ REDUCE — Reduce snake length.</p>
+            <p>❤️ LIFE — Gain one extra life.</p>
+
+            <button id="backBtn">BACK TO MENU</button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>NIGHT BITE · TAIWAN NIGHT MARKET</p>
+        <p>Powered by C &amp; WebAssembly</p>
+    </footer>
+
+    <script src="game.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
