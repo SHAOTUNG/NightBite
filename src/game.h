@@ -51,6 +51,8 @@ typedef struct{
     int width;
     int height;
 
+    char *map;
+
     Snake snake;
     Point food;
     int foodType;
@@ -79,5 +81,7 @@ void moveSnake(Game *game);
 int checkCollision(const Game *game);
 void changeDirection(Game *game, char key);
 void spawnObstacles(Game *game);
+void freeGame(Game *game);
+void updateMap(Game *game);
 
 #endif

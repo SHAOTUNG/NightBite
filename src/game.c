@@ -31,6 +31,14 @@ void initGame(Game *game, int width, int height, GameMode mode){
     game->width = width;
     game->height = height;
 
+    game->map = malloc(width * height * sizeof(char));
+
+    if(game->map == NULL){
+        printf("Memory allocation failed!\n");
+        game->gameOver = 1;
+        return;
+    }
+
     game->mode = mode;
     game->score = 0;
     game->gameOver = 0;
@@ -90,43 +98,13 @@ void drawMap(const Game *game){
             if(y == -1||y == game->height||x == -1||x == game->width){
                 printf("#");
             }
-            else if(x == game->snake.body[0].x && y == game->snake.body[0].y){
-                printf("@");
-            }
             else{
-                int isBody = 0;
-                int isObstacle = 0;
-                for(int i = 1;i < game->snake.length;i++){
-                    if(x == game->snake.body[i].x && y == game->snake.body[i].y){
-                        isBody = 1;
-                        break;
-                    }
-                }
-
-                for(int i = 0; i < game->obstacleCount; i++){
-                    if(x == game->obstacles[i].x && y == game->obstacles[i].y){
-                        isObstacle = 1;
-                        break;
-                    }
-                }
-
-                if(isBody == 1){
-                    printf("o");
-                }
-                else if(isObstacle == 1){
-                    printf("X");
-                }
-                else if(x == game->food.x && y == game->food.y){
-                    printf("*");
-                }
-                else{
-                    printf(" ");
-                }
+                printf("%c",game->map[y * game->width + x]);
             }
         }
-        printf("\n");
-    }
-}
+        printf("\n");   
+        }
+}        
 
 void spawnFood(Game *game){
     int overlap;
@@ -326,3 +304,44 @@ void spawnObstacles(Game *game){
         }while(overlap == 1);
     }
 }
+
+void freeGame(Game *game){
+    free(game->map);
+    game->map = NULL;
+}
+
+void updateMap(Game *game){
+
+    //清空地圖
+    for(int i = 0;i < game->width * game->height;i++){
+        game->map[i] = ' ';
+    }
+
+    //放置障礙物
+    for(int i = 0;i< game->obstacleCount;i++){
+        int x = game->obstacles[i].x;
+        int y = game->obstacles[i].y;
+
+        game->map[y * game->width + x] = 'X';
+    }
+
+    //放食物
+    int foodX = game->food.x;
+    int foodY = game->food.y;
+
+    game->map[foodY * game->width + foodX] = '*';
+
+    //放蛇
+    for(int i = 0;i < game->snake.length;i++){
+        int x = game->snake.body[i].x;
+        int y = game->snake.body[i].y;
+
+        if(i == 0){
+            game->map[y * game->width + x] = '@';
+        }
+        else{
+            game->map[y * game->width + x] = 'o';
+        }
+    }
+}
+

@@ -79,6 +79,7 @@ while(choice != 4){
             Game game = {0};
             initGame(&game, width, height, (GameMode)mode);
             while (game.gameOver == 0){
+                updateMap(&game);
                 drawMap(&game);
                 char key;
                 printf("Enter direction (W/A/S/D/Q): ");
@@ -113,6 +114,8 @@ while(choice != 4){
             }
             printf("Final Score: %d\n", game.score);
             printf("Final Length: %d\n", game.snake.length);
+
+            freeGame(&game);
         
             printf("Play again? (Y/N): ");
 
