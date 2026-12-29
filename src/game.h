@@ -66,6 +66,8 @@ typedef struct{
     BoosterType booster;
     int lives;
     int speed;
+    int baseSpeed;
+    int speedSteps;
     int foodCount;
 
     int gameOver;

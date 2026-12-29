@@ -25,7 +25,7 @@ const char *getFoodName(int foodType){
         return "Unknown Food";
     }
     
-};
+}
 
 void initGame(Game *game, int width, int height, GameMode mode){
     game->width = width;
@@ -70,6 +70,9 @@ void initGame(Game *game, int width, int height, GameMode mode){
         game->obstacleCount = 0;
     }
 
+    game->baseSpeed = game->speed;
+    game->speedSteps = 0;
+
     initSnake(game);
     spawnObstacles(game);
     spawnFood(game);
@@ -92,6 +95,10 @@ void drawMap(const Game *game){
     printf("Length:%d\n",game->snake.length);
     printf("Lives:%d\n",game->lives);
     printf("Speed:%d ms\n",game->speed);
+    if(game->speedSteps > 0){
+        printf("Speed Boost:%d steps left\n",game->speedSteps);
+    }
+
     printf("Food:%s\n",getFoodName(game->foodType));
     for(int y = -1;y <= game->height;y++){
         for(int x = -1;x <= game->width;x++){
@@ -203,6 +210,15 @@ void moveSnake(Game *game){
         return;
     }
 
+    if(game->speedSteps > 0){
+        game->speedSteps--;
+
+        if(game->speedSteps == 0){
+            game->speed = game->baseSpeed;
+            printf("Speed back to normal!\n");
+        }
+    }
+
     //判斷是否吃到食物
     if(game->snake.body[0].x == game->food.x && game->snake.body[0].y == game->food.y){
         printf("You ate %s!\n",getFoodName(game->foodType));
@@ -221,10 +237,9 @@ void moveSnake(Game *game){
         if(game->foodCount % 3 == 0){
             game->booster = rand() % 3 + 1;
             if(game->booster == SPEED){
-                game->speed -= 50;
-                if(game->speed < 100){
-                    game->speed = 100;
-                }
+                game->speed = game->baseSpeed - 50;
+                game->speedSteps = 10;
+                
                 printf("Speed Booster!\n");
             }
             else if(game->booster == REDUCE){
